@@ -51,6 +51,8 @@
 
   <li style="{{style:li}}"><strong>The update ignores fields other than <code style="{{style:code}}">metrics</code>.</strong> A body with other fields still returns <code style="{{style:code}}">200</code>.</li>
 
+  <li style="{{style:li}}"><strong>Call these endpoints with a token that is linked to a store admin.</strong> Dashboard layouts and KPI tiles belong to the admins of the store. A token from the client credentials grant is not linked to an admin, and every call is rejected with <code style="{{style:code}}">403</code>, the reason <code style="{{style:code}}">forbidden</code> and the message <code style="{{style:code}}">this token is not linked to an admin</code>.</li>
+
 </ul>
 
 <h2 style="{{style:h2}}">Related articles</h2>
