@@ -51,7 +51,9 @@
 
   <li style="{{style:li}}"><strong>The period is the one the reports use.</strong> <code style="{{style:code}}">duration</code> is <code style="{{style:code}}">last_30_days</code> unless you send it, or <code style="{{style:code}}">start_date</code> with <code style="{{style:code}}">end_date</code>. A bad value is rejected with <code style="{{style:code}}">400</code>, and a query parameter the call does not know is ignored.</li>
 
-  <li style="{{style:li}}"><strong>Lists can be empty.</strong> A period with no best sellers returns <code style="{{style:code}}">best_selling_products</code> as an empty list, and a store without bookings or courses returns empty <code style="{{style:code}}">upcoming</code> and <code style="{{style:code}}">popular_courses</code> lists. <code style="{{style:code}}">content_updates</code> entries have a <code style="{{style:code}}">count</code> of an empty string.</li>
+  <li style="{{style:li}}"><strong>Lists can be empty.</strong> A period with no best sellers returns <code style="{{style:code}}">best_selling_products</code> as an empty list, and a store without courses returns <code style="{{style:code}}">popular_courses</code> as an empty list with <code style="{{style:code}}">new_enrolments</code> and <code style="{{style:code}}">unpaid_orders</code> <code style="{{style:code}}">0</code>. <code style="{{style:code}}">content_updates</code> entries have a <code style="{{style:code}}">count</code> of an empty string.</li>
+
+  <li style="{{style:li}}"><strong>A tab works only when the store's Dashboard shows it.</strong> On a store whose Dashboard has no Bookings tab, <code style="{{style:code}}">bookings</code> is rejected the same way as an unknown name: <code style="{{style:code}}">404</code>, the message <code style="{{style:code}}">dashboard section not found</code> and the detail <code style="{{style:code}}">no section tab of the Dashboard has this key now</code>. Installing the Events plugin does not add the tab.</li>
 
 </ul>
 
